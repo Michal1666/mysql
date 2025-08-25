@@ -112,3 +112,24 @@ VALUES (1, 3, 'This is comment one'),
 (3, 2, 'This is comment six'),
 (5, 4, 'This is comment seven'),
 (2, 3, 'This is comment seven');
+
+SELECT
+comments.body,
+posts.title
+FROM comments
+LEFT JOIN posts ON posts.id = comments.post_id
+ORDER BY posts.title;
+
+SELECT
+comments.body,
+posts.title,
+users.first_name,
+users.last_name
+FROM comments
+INNER JOIN posts on posts.id = comments.post_id
+INNER JOIN users on users.id = comments.user_id
+ORDER BY posts.title;
+
+SELECT age, COUNT(age) FROM users GROUP BY age;
+SELECT age, COUNT(age) FROM users WHERE age > 20 GROUP BY age;
+SELECT age, COUNT(age) FROM users GROUP BY age HAVING count(age) >=2;
