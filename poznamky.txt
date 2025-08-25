@@ -38,3 +38,12 @@ DELETE FROM users WHERE id = 6;    ->   vymazani radku
 
 
 UPDATE users SET email = 'freddy@gmail.com' WHERE id = 2;   ->   upraveni hodnoty
+
+ALTER TABLE users ADD age VARCHAR(3);   ->   pridani noveho sloupce
+
+ALTER TABLE users MODIFY COLUMN age INT(3);   ->   sloupec age je integer
+
+SELECT * FROM users ORDER BY last_name ASC/DESC;    ->   serazeni podle abecedy
+
+SELECT CONCAT(first_name, ' ', last_name) AS 'Name', dept FROM users;    ->   spojeni 2 jmen do jednoho
+
