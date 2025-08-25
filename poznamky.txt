@@ -47,3 +47,10 @@ SELECT * FROM users ORDER BY last_name ASC/DESC;    ->   serazeni podle abecedy
 
 SELECT CONCAT(first_name, ' ', last_name) AS 'Name', dept FROM users;    ->   spojeni 2 jmen do jednoho
 
+SELECT * FROM users WHERE dept LIKE 'd%';   ->   vyber dept co zacina na d
+
+SELECT * FROM users WHERE dept LIKE '%t';   ->   vyber dept co konci na t 
+
+SELECT * FROM users WHERE dept LIKE '%e%';  ->   vyber dept co ma e nekde uprostred
+
+SELECT * FROM users WHERE dept IN ('design', 'sales');   -> vyber dept ze seznamu 
