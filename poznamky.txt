@@ -54,3 +54,29 @@ SELECT * FROM users WHERE dept LIKE '%t';   ->   vyber dept co konci na t
 SELECT * FROM users WHERE dept LIKE '%e%';  ->   vyber dept co ma e nekde uprostred
 
 SELECT * FROM users WHERE dept IN ('design', 'sales');   -> vyber dept ze seznamu 
+
+CREATE INDEX LIndex On users(location);    ->   vytvoreni indexu
+
+DROP INDEX LIndex ON users;    ->   odstraneni indexu
+
+CREATE TABLE posts(
+id INT AUTO_INCREMENT,
+   user_id INT,
+   title VARCHAR(100),
+   body TEXT,
+   publish_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+   PRIMARY KEY(id),
+   FOREIGN KEY (user_id) REFERENCES users(id)
+);     ->     druhy table propojeny s prvnim
+
+INSERT INTO posts(user_id, title, body) 
+VALUES (1, 'Post One', 'This is post one'),
+(3, 'Post Two', 'This is post two'),
+(1, 'Post Three', 'This is post three'),
+(2, 'Post Four', 'This is post four'),
+(5, 'Post Five', 'This is post five'),
+(4, 'Post Six', 'This is post six'),
+(2, 'Post Seven', 'This is post seven'),
+(1, 'Post Eight', 'This is post eight'),
+(3, 'Post Nine', 'This is post none'),
+(4, 'Post Ten', 'This is post ten');
