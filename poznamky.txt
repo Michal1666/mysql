@@ -26,3 +26,15 @@ values ('Fred', 'Smith', 'fred@gmail.com', '123456', 'New York', 'design', 0, no
 ('Will', 'Jackson', 'will@yahoo.com', '123456', 'Rhode Island', 'development', 1, now()),
 ('Paula', 'Johnson', 'paula@yahoo.com', '123456', 'Massachusetts', 'sales', 0, now()),
 ('Tom', 'Spears', 'tom@yahoo.com', '123456', 'Massachusetts', 'sales', 0, now());    ->   pridani vice radku najednou
+
+SELECT * FROM users;
+SELECT first_name, last_name FROM users;
+SELECT * FROM users WHERE location='Massachusetts';
+SELECT * FROM users WHERE location='Massachusetts' AND dept='sales';
+SELECT * FROM users WHERE is_admin = 1;
+SELECT * FROM users WHERE is_admin > 0;    ->   moznosti vyberu hodnot z tablu
+
+DELETE FROM users WHERE id = 6;    ->   vymazani radku
+
+
+UPDATE users SET email = 'freddy@gmail.com' WHERE id = 2;   ->   upraveni hodnoty
